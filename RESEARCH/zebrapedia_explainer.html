@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zebrapedia: Feature Guide</title>
+<style>
+  /* ── Reset & base ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.75;
+    color: #1a1a1a;
+    background: #faf8f4;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 3rem 2rem 6rem;
+  }
+
+  /* ── Typography ── */
+  h1 {
+    font-size: 2rem;
+    font-weight: normal;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
+  }
+  h2 {
+    font-size: 1.25rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #555;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.4rem;
+    margin: 3rem 0 1.25rem;
+  }
+  h3 {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 1.75rem 0 0.4rem;
+    color: #111;
+  }
+  p { margin-bottom: 0.9rem; }
+  a { color: #5a3e8a; text-decoration: none; border-bottom: 1px solid #c5b3e0; }
+  a:hover { border-bottom-color: #5a3e8a; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.88em;
+    background: #ede9f8;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    color: #3a2860;
+  }
+  em { color: #444; }
+  strong { color: #111; }
+
+  /* ── Header block ── */
+  .site-header {
+    border-bottom: 2px solid #1a1a1a;
+    padding-bottom: 1.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .site-header .subtitle {
+    font-size: 1rem;
+    color: #555;
+    margin-top: 0.3rem;
+    font-style: italic;
+  }
+  .site-header .meta {
+    font-size: 0.82rem;
+    color: #888;
+    margin-top: 0.6rem;
+    font-family: "Courier New", monospace;
+  }
+
+  /* ── Intro box ── */
+  .intro-box {
+    background: #ede9f8;
+    border-left: 4px solid #5a3e8a;
+    padding: 1.1rem 1.4rem;
+    margin: 1.5rem 0 2rem;
+    font-size: 0.97rem;
+  }
+  .intro-box p:last-child { margin-bottom: 0; }
+
+  /* ── Feature cards ── */
+  .feature {
+    border: 1px solid #ddd;
+    background: #fff;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1.25rem;
+    border-radius: 2px;
+  }
+  .feature h3 { margin-top: 0; }
+  .feature .badges {
+    margin: 0.5rem 0 0.8rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .badge {
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    padding: 0.15em 0.55em;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .badge-public   { background: #d4edda; color: #1a5c2e; border: 1px solid #a3d4ae; }
+  .badge-auth     { background: #fff3cd; color: #7a5500; border: 1px solid #e8c87a; }
+  .badge-partial  { background: #d8eaf7; color: #1a4d7a; border: 1px solid #96c8e8; }
+  .badge-high     { background: #f3e8f8; color: #5a1a8a; border: 1px solid #d0a8e8; }
+  .badge-medium   { background: #f0f0f0; color: #444; border: 1px solid #ccc; }
+  .badge-noapi    { background: #f8e8e8; color: #7a1a1a; border: 1px solid #e0aaaa; }
+
+  /* ── URL example ── */
+  .url-example {
+    font-family: "Courier New", monospace;
+    font-size: 0.82rem;
+    color: #444;
+    background: #f4f4f0;
+    border: 1px solid #e0ddd6;
+    padding: 0.6rem 0.9rem;
+    margin: 0.6rem 0;
+    overflow-x: auto;
+    white-space: pre;
+    border-radius: 2px;
+  }
+
+  /* ── Taxonomy tree ── */
+  .tree {
+    font-family: "Courier New", monospace;
+    font-size: 0.85rem;
+    background: #f9f7f4;
+    border: 1px solid #e0ddd6;
+    padding: 1rem 1.2rem;
+    margin: 0.75rem 0;
+    line-height: 1.9;
+    border-radius: 2px;
+  }
+
+  /* ── Note / aside ── */
+  .note {
+    font-size: 0.88rem;
+    color: #555;
+    font-style: italic;
+    border-left: 3px solid #ccc;
+    padding-left: 0.8rem;
+    margin: 0.75rem 0;
+  }
+
+  /* ── Comparison table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin: 1rem 0;
+  }
+  th {
+    text-align: left;
+    font-family: "Courier New", monospace;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 0.75rem;
+    background: #f0edf8;
+    border: 1px solid #d8d2ea;
+    color: #3a2860;
+  }
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e4e0ec;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #faf9fc; }
+
+  /* ── Workflow states ── */
+  .states {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.3rem;
+    margin: 0.75rem 0;
+    font-size: 0.85rem;
+  }
+  .state {
+    background: #f0edf8;
+    border: 1px solid #c8b8e8;
+    padding: 0.2em 0.6em;
+    border-radius: 2px;
+    font-family: "Courier New", monospace;
+    font-size: 0.82rem;
+    color: #3a2860;
+  }
+  .arrow { color: #999; font-size: 0.8rem; }
+
+  /* ── TOC ── */
+  nav.toc {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 1.1rem 1.5rem;
+    margin: 1.5rem 0 2.5rem;
+    font-size: 0.9rem;
+  }
+  nav.toc h2 {
+    font-size: 0.78rem;
+    margin: 0 0 0.7rem;
+    border-bottom: none;
+    padding: 0;
+  }
+  nav.toc ol { padding-left: 1.4rem; }
+  nav.toc li { margin-bottom: 0.2rem; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ccc;
+    font-size: 0.82rem;
+    color: #888;
+    font-family: "Courier New", monospace;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ HEADER -->
+<header class="site-header">
+  <h1>Zebrapedia: Feature Guide</h1>
+  <p class="subtitle">A structured analysis of Distributed Scholarship and Philip K. Dick's <em>Exegesis</em></p>
+  <p class="meta">Source: fromthepage.com/zebrapedia &nbsp;|&nbsp; Audit: 2026-03-08 &nbsp;|&nbsp; Platform: FromThePage (Ruby on Rails, AGPL)</p>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════ INTRO -->
+<div class="intro-box">
+  <p><strong>Zebrapedia</strong> is a Penn State–hosted collaborative project for transcribing, annotating, and indexing Philip K. Dick's <em>Exegesis</em> — an 8,000-page handwritten manuscript spanning 1974–1982 that documents Dick's eight-year attempt to understand a visionary experience he called "2-3-74." The project runs on the <strong>FromThePage</strong> platform and employs what it calls <em>"Swarm Scholarship"</em>: distributed volunteer labour guided by a wiki-markup annotation system and hierarchical subject index.</p>
+  <p>This page explains every major feature of Zebrapedia, how each one works, who can access it, and why it matters for large-scale humanistic manuscript research.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ TOC -->
+<nav class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#corpus">The Corpus: What Is the Exegesis?</a></li>
+    <li><a href="#architecture">Information Architecture &amp; URL Structure</a></li>
+    <li><a href="#worksets">Worksets and Folder Organisation</a></li>
+    <li><a href="#taxonomy">Subject Taxonomy and Category Drill-Down</a></li>
+    <li><a href="#subject-page">Subject Article Pages</a></li>
+    <li><a href="#graph">Subject Co-occurrence Graph</a></li>
+    <li><a href="#backlinks">Cross-Workset Mention Aggregation</a></li>
+    <li><a href="#markup">Wiki Markup Subject Linking</a></li>
+    <li><a href="#autolink">Autolink Suggestion Engine</a></li>
+    <li><a href="#splitview">Manuscript / Transcription Split View</a></li>
+    <li><a href="#status">Page Status Workflow</a></li>
+    <li><a href="#versions">Version History and Revision Tracking</a></li>
+    <li><a href="#discussion">Discussion and Commentary</a></li>
+    <li><a href="#export">Export Formats</a></li>
+    <li><a href="#api">API Access</a></li>
+    <li><a href="#gis">GIS and Geographic Subject Linking</a></li>
+    <li><a href="#metrics">Progress Metrics Dashboard</a></li>
+    <li><a href="#access">Registration and Access Model</a></li>
+    <li><a href="#strengths">Strengths and Weaknesses</a></li>
+  </ol>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ 1. CORPUS -->
+<h2 id="corpus">1 &mdash; The Corpus: What Is the Exegesis?</h2>
+
+<p>Philip K. Dick's <em>Exegesis</em> is arguably the largest archive of unreleased and unpublished material by any major twentieth-century author. At over <strong>8,000 handwritten pages</strong> — daily entries, diagrams, letters, and sketches — it spans from 1974 to 1982 and documents Dick's obsessive philosophical and theological attempt to account for an experience he called "2-3-74": a period in February and March 1974 in which he believed he made contact with an intelligent being he variously identified as VALIS (Vast Active Living Intelligence System), a Gnostic divinity, or a satellite transmitting information directly into human consciousness.</p>
+
+<p>A print edition was published in 2011 (edited by Pamela Jackson and Jonathan Lethem), but it covers only a fraction of the full manuscript. Zebrapedia provides the <strong>first public access to the complete manuscript</strong>. The project's goal is to transcribe, annotate, and index the whole archive using distributed volunteer labour.</p>
+
+<p>Researchers at <strong>Pennsylvania State University</strong> developed the portal. The project is formally titled <em>"Zebrapedia: Distributed Scholarship and Philip K. Dick's Exegesis"</em> and currently lives at <a href="https://fromthepage.com/zebrapedia" target="_blank">fromthepage.com/zebrapedia</a>. The original PSU-hosted site (zebrapedia.psu.edu) is no longer accessible.</p>
+
+<!-- ══════════════════════════════════════════════════════════ 2. ARCHITECTURE -->
+<h2 id="architecture">2 &mdash; Information Architecture &amp; URL Structure</h2>
+
+<p>Zebrapedia's URL structure follows FromThePage's conventions. Every page type maps to a predictable URL pattern that encodes the entity hierarchy:</p>
+
+<div class="url-example">/{owner_slug}/{project_slug}/
+/{owner_slug}/{project_slug}/{workset_slug}
+/{owner_slug}/{project_slug}/{workset_slug}/display/{page_id}
+/{owner_slug}/{project_slug}/subjects
+/{owner_slug}/{project_slug}/article/{subject_id}
+/{owner_slug}/{project_slug}/statistics
+/display/read_all_works?article_id={subject_id}</div>
+
+<p>The project has two active slugs: <code>exegesis</code> (legacy) and <code>exegesis-ii</code> (current). Subject article pages still resolve under <code>exegesis</code> rather than <code>exegesis-ii</code> — a migration artifact. The hierarchy is:</p>
+
+<div class="tree">Organization (zebrapedia)
+└── Project (exegesis-ii)
+    ├── Overview tab  — project description, workset grid
+    ├── Statistics tab — completion percentages
+    ├── Subjects tab  — category tree + subject listing
+    └── Works List tab — paginated document catalog
+        └── Worksets (pkd-folder-01 … pkd-folder-90, thematic sets)
+            └── Works (individual manuscripts, e.g. "folder 09 - 002")
+                └── Pages (individual scanned images + transcriptions)</div>
+
+<!-- ══════════════════════════════════════════════════════════ 3. WORKSETS -->
+<h2 id="worksets">3 &mdash; Worksets and Folder Organisation</h2>
+
+<div class="feature">
+  <h3>Workset / Folder Overview Pages</h3>
+  <div class="badges">
+    <span class="badge badge-public">Public (URL confirmed)</span>
+    <span class="badge badge-high">Value: High</span>
+  </div>
+
+  <p>A <strong>workset</strong> (FromThePage's term) corresponds directly to a physical folder in the PKD archive. Dick's manuscript was physically organised into numbered folders; Zebrapedia mirrors this structure digitally. Each folder gets its own page listing all manuscript documents within it.</p>
+
+  <p>Confirmed worksets include <strong>28 or more folders</strong>:</p>
+  <div class="tree">pkd-folder-01, pkd-folder-02, pkd-folder-05, pkd-folder-06,
+pkd-folder-08, pkd-folder-09, pkd-folder-21, pkd-folder-22,
+pkd-folder-24, pkd-folder-27, pkd-folder-28, pkd-folder-30,
+pkd-folder-32, pkd-folder-36, pkd-folder-43, pkd-folder-44,
+pkd-folder-47, pkd-folder-48, pkd-folder-49, pkd-folder-50,
+pkd-folder-53, pkd-folder-55, pkd-folder-62, pkd-folder-63,
+pkd-folder-82, pkd-folder-90,
+"Cosmogony and Cosmology (Part 2)",
+"Old Folder 50"</div>
+
+  <p>The workset overview page shows each document within the folder with thumbnails of the manuscript images, progress indicators (percentage transcribed, percentage reviewed), and status badges. Documents are named by folder and sequence number — e.g., <em>"folder 53 - 023"</em>.</p>
+
+  <p class="note">Note: Full document listings within worksets appear to require authentication; anonymous users may see only the folder landing page.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 4. TAXONOMY -->
+<h2 id="taxonomy">4 &mdash; Subject Taxonomy and Category Drill-Down</h2>
+
+<div class="feature">
+  <h3>Hierarchical Category System</h3>
+  <div class="badges">
+    <span class="badge badge-public">Fully Public</span>
+    <span class="badge badge-high">Value: Very High</span>
+  </div>
+
+  <p>All indexed subjects are organised into a <strong>three-level category hierarchy</strong> accessible at <code>/subjects</code>. This transforms an otherwise flat list of thousands of named entities into a navigable scholarly index. Zebrapedia uses <strong>14 top-level categories</strong>:</p>
+
+  <div class="tree">Characters
+  └── VALIS
+      └── Fat  (= Horselover Fat)
+Christian References
+Condition of Health
+  ├── Mental
+  └── Physical
+Family
+Mobius
+Notable Dates        ← e.g. "2-3-74" (127 mentions)
+People
+Philosophers
+Philosophical Concepts
+Places
+Politics
+Publication          ← e.g. "The Exegesis" (17 mentions)
+Unknown
+  ├── Can't read
+  └── Spelling
+Uncategorized</div>
+
+  <p>From the top-level subjects page, a scholar can drill from <em>Characters</em> → <em>VALIS</em> → <em>Fat</em> to reach the specific entry for Horselover Fat, Dick's fictional alter ego, without knowing the exact name to search for. The category tree supports <strong>top-down discovery</strong> — the mode scholars use when they know the topic but not the terminology.</p>
+
+  <p class="note">The "Unknown / Can't read / Spelling" categories function as error bins for illegible or uncertain transcription text — a pragmatic concession to crowdsourced conditions rather than a scholarly category in the strict sense.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 5. SUBJECT PAGE -->
+<h2 id="subject-page">5 &mdash; Subject Article Pages</h2>
+
+<div class="feature">
+  <h3>Canonical Subject Reference Pages</h3>
+  <div class="badges">
+    <span class="badge badge-public">Fully Public</span>
+    <span class="badge badge-high">Value: Very High — the core discovery mechanism</span>
+  </div>
+
+  <p>Every indexed subject has its own dedicated page at:</p>
+  <div class="url-example">fromthepage.com/zebrapedia/exegesis/article/{subject_id}
+
+Examples:
+  /article/32000002  →  "The Exegesis"      (17 page mentions)
+  /article/32001273  →  "Horselover Fat"    (3 page mentions)
+  /article/32001295  →  "2-3-74"            (127 page mentions)</div>
+
+  <p>Each subject article page contains:</p>
+  <ul style="margin: 0.5rem 0 0.9rem 1.5rem; line-height: 2;">
+    <li><strong>Description field</strong> — a wiki-article text explaining the subject in scholarly context</li>
+    <li><strong>Category path breadcrumb</strong> — e.g. <em>Characters &gt; VALIS &gt; Fat</em></li>
+    <li><strong>Mention count</strong> — "N pages refer to [Subject]"</li>
+    <li><strong>Mention list</strong> — links to every manuscript page that mentions this subject, organised by folder</li>
+    <li><strong>Related subjects graph</strong> — visual network of co-occurring subjects</li>
+    <li><strong>Discussion embed</strong> — Google Groups forum attached to this subject</li>
+    <li><strong>Versions tab</strong> — history of edits to the subject description</li>
+    <li><strong>External URI</strong> — links to Wikidata, VIAF, FamilySearch, or other authority files</li>
+  </ul>
+
+  <p class="note">Observed: the description field for "The Exegesis" subject contained placeholder/joke advertising copy ("TransFoilent metallic foil"), suggesting that subject articles in Zebrapedia are largely stubs. The indexing infrastructure is well-built; the knowledge-base content is incomplete.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 6. GRAPH -->
+<h2 id="graph">6 &mdash; Subject Co-occurrence Graph</h2>
+
+<div class="feature">
+  <h3>Visual Network of Conceptual Neighbours</h3>
+  <div class="badges">
+    <span class="badge badge-public">Public — on every subject page</span>
+    <span class="badge badge-high">Value: High</span>
+  </div>
+
+  <p>Every subject article page includes a <strong>force-directed network diagram</strong> centred on the selected subject. The surrounding nodes are other subjects that <em>appear on the same manuscript pages</em> as the central subject. The closer a node is to the centre, the more frequently the two subjects co-occur.</p>
+
+  <p>FromThePage's documentation describes it as: <em>"Everyone who is mentioned in the same context as the subject will surround the subject. The closer they are to the center, the more frequently they are mentioned in the same context."</em></p>
+
+  <p>This graph answers a question that cannot be answered by a list: <em>"What does Dick think about at the same time as X?"</em> It surfaces implicit thematic structure — conceptual constellations — that resists reduction to a flat index. Clicking a surrounding node navigates to that subject's own article page.</p>
+
+  <p class="note">Weakness: the graph is static (an image, not interactive). It cannot be filtered by date range, folder, or category. There is no way to compare the neighbourhoods of two subjects side by side, or to export the graph data for analysis in Gephi or similar tools.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 7. BACKLINKS -->
+<h2 id="backlinks">7 &mdash; Cross-Workset Mention Aggregation</h2>
+
+<div class="feature">
+  <h3>"N pages refer to [Subject]"</h3>
+  <div class="badges">
+    <span class="badge badge-public">Public — on all subject pages</span>
+    <span class="badge badge-high">Value: Very High — the MVP research feature</span>
+  </div>
+
+  <p>The single most important feature of Zebrapedia is the <strong>subject backlink index</strong>: the ability to ask "where does Dick mention X?" and receive a list of every manuscript page across the entire 8,000-page corpus that contains that subject.</p>
+
+  <p>Confirmed examples from live subject pages:</p>
+
+  <table>
+    <thead><tr><th>Subject</th><th>Category</th><th>Pages Mentioning It</th><th>Folders Covered</th></tr></thead>
+    <tbody>
+      <tr><td>2-3-74</td><td>Notable Dates</td><td>127</td><td>26+ folders</td></tr>
+      <tr><td>The Exegesis</td><td>Publication</td><td>17</td><td>5 folders</td></tr>
+      <tr><td>Horselover Fat</td><td>Characters &gt; VALIS &gt; Fat</td><td>3</td><td>2 folders</td></tr>
+    </tbody>
+  </table>
+
+  <p>Each mention is listed with the folder name, document title, and page number, and is a clickable link to the manuscript display view. A <strong>"Master view"</strong> link aggregates all mentions into a single scrollable reading experience (the <em>Read-All-Works</em> view, described below).</p>
+
+  <p>This feature solves the fundamental problem of a distributed manuscript: you cannot read 8,000 pages sequentially looking for a concept. The backlink index inverts the reading direction — you navigate thematically rather than sequentially.</p>
+</div>
+
+<div class="feature">
+  <h3>Read-All-Works Subject View (Evidence Aggregation)</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Possibly Public — URL pattern confirmed</span>
+    <span class="badge badge-high">Value: High</span>
+  </div>
+
+  <p>Accessible at <code>/display/read_all_works?article_id={id}</code>, this view assembles all transcription passages mentioning a subject into one continuous reading experience — effectively creating a synthetic document: <em>"Everything PKD wrote about 2-3-74."</em></p>
+
+  <p>This is the primary close-reading workflow for a scholar studying a specific concept across the corpus.</p>
+
+  <p class="note">Access appears to require authentication. The URL pattern is confirmed but content visibility for anonymous users is unclear.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 8. MARKUP -->
+<h2 id="markup">8 &mdash; Wiki Markup Subject Linking</h2>
+
+<div class="feature">
+  <h3><code>[[Double-Bracket]]</code> Annotation Syntax</h3>
+  <div class="badges">
+    <span class="badge badge-auth">Requires Login</span>
+    <span class="badge badge-high">Value: High for contributors</span>
+  </div>
+
+  <p>The mechanism that drives all subject indexing is a simple <strong>wiki-markup syntax</strong> used inside the transcription editor. Transcribers enclose a word or phrase in double square brackets to link it to a canonical subject:</p>
+
+  <div class="url-example">[[Subject Name]]                  → links text to subject "Subject Name"
+[[Canonical Name|Verbatim Text]]  → links "Verbatim Text" to "Canonical Name"
+
+Examples:
+  [[2-3-74]]
+  [[Horselover Fat|Fat]]
+  [[The Exegesis|exegesis]]
+  [[Jeremiah McCullock|Mr McCullocks]]</div>
+
+  <p>The pipe-separated form is essential for the <em>Exegesis</em> because Dick uses idiosyncratic shorthand throughout — writing "2-74" or "3/74" when referring to the same experience he elsewhere calls "2-3-74." The verbatim form preserves Dick's exact language; the canonical form normalises it for indexing. Both are stored separately.</p>
+
+  <p>Every saved <code>[[link]]</code> creates a <strong>subject mention record</strong> — a row in the database joining the subject to the manuscript page. The mention count on a subject article page is the total of these records.</p>
+
+  <p class="note">This syntax is the foundation of the entire index. Its weakness is that it requires human effort on every page: the same subject must be marked up independently each time it appears. An 8,000-page corpus with thousands of recurring concepts creates enormous markup labour.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 9. AUTOLINK -->
+<h2 id="autolink">9 &mdash; Autolink Suggestion Engine</h2>
+
+<div class="feature">
+  <h3>Pattern-Based Markup Assistance</h3>
+  <div class="badges">
+    <span class="badge badge-auth">Requires Login</span>
+    <span class="badge badge-medium">Value: Medium — imprecise</span>
+  </div>
+
+  <p>The transcription editor includes an <strong>Autolink button</strong> that analyses the current page's text and suggests <code>[[subject]]</code> markup based on subjects linked in previously transcribed pages. If "Horselover Fat" was manually linked on page 1, pressing Autolink on page 50 will suggest the same link where the text "Fat" appears.</p>
+
+  <p>The system's own documentation notes: <em>"the suggestions are not perfect"</em> and require manual review before saving. It performs string and pattern matching only — it cannot infer conceptual references or variant phrasings that a human (or language model) would recognise.</p>
+
+  <p>Autolink is nonetheless the platform's most significant gesture toward automation: it makes the project's growing transcription corpus self-reinforcing, where past human effort incrementally reduces future labour.</p>
+
+  <p class="note">Autolink is the feature where a modern LLM-assisted pipeline most dramatically outperforms FromThePage's approach. Named entity recognition on a modern language model, combined with embedding-based similarity matching against the existing subject list, can achieve corpus-wide tagging in hours rather than years of crowdsourced effort.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 10. SPLITVIEW -->
+<h2 id="splitview">10 &mdash; Manuscript / Transcription Split View</h2>
+
+<div class="feature">
+  <h3>Side-by-Side Image and Text</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Likely Public</span>
+    <span class="badge badge-high">Value: High — the primary reading interface</span>
+  </div>
+
+  <p>Individual manuscript pages are displayed in a <strong>split view</strong>: the scanned manuscript image on the left, the transcription text on the right. The URL pattern is:</p>
+
+  <div class="url-example">/{owner}/{project}/{workset}/display/{page_id}?translation=false
+
+Example:
+  /zebrapedia/exegesis-ii/pkd-folder-01/display/32001919</div>
+
+  <p>This is the standard workflow interface for handwritten document transcription. The scholar keeps the image in view while reading or editing the text, enabling continuous comparison between Dick's handwriting and the typed transcription. Page navigation buttons (previous / next) allow sequential reading while maintaining the split-view context.</p>
+
+  <p>FromThePage's transcription editor uses the left panel for the image (with zoom controls) and the right panel for a wiki-markup text editor. Subject links are displayed as hyperlinks in the read view and as <code>[[bracket syntax]]</code> in the edit view.</p>
+
+  <p class="note">Limitation: there is no synchronisation between image regions and text spans — clicking a word in the transcription does not highlight the corresponding region in the image. Annotation is at the page level, not at the text-span or image-region level.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 11. STATUS -->
+<h2 id="status">11 &mdash; Page Status Workflow</h2>
+
+<div class="feature">
+  <h3>Quality-Control State Machine</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Status Visible Publicly</span>
+    <span class="badge badge-high">Value: High for project management</span>
+  </div>
+
+  <p>Every manuscript page has a <strong>status</strong> that tracks its position in the editorial pipeline. FromThePage's five states are:</p>
+
+  <div class="states">
+    <span class="state">unedited</span>
+    <span class="arrow">→</span>
+    <span class="state">transcribed</span>
+    <span class="arrow">→</span>
+    <span class="state">needs_review</span>
+    <span class="arrow">→</span>
+    <span class="state">reviewed / done</span>
+  </div>
+  <div class="states" style="margin-top:0.1rem">
+    <span class="state">marked_blank</span>
+    <span style="color:#999; font-size:0.82rem; margin-left:0.4rem;">(intentionally blank pages)</span>
+  </div>
+
+  <p>Additional boolean flags track specific content states:</p>
+  <ul style="margin: 0.5rem 0 0.9rem 1.5rem; line-height: 2;">
+    <li><code>hasTranscript</code> — page has typed text</li>
+    <li><code>hasSubjectTags</code> — at least one <code>[[subject]]</code> link exists</li>
+    <li><code>needsReview</code> — flagged by a transcriber or auto-detection</li>
+    <li><code>hasTranslation</code> — a parallel translation exists</li>
+    <li><code>markedBlank</code> — no text to transcribe</li>
+  </ul>
+
+  <p>These states aggregate into the project-level progress metrics: <code>pctComplete</code>, <code>pctTranscribed</code>, <code>pctNeedsReview</code>, <code>pctIndexed</code>, <code>pctMarkedBlank</code>. The workset overview visualises these as progress bars per folder.</p>
+
+  <p>The two-button save interface — <strong>"Save"</strong> (work in progress) vs. <strong>"Done"</strong> (mark as transcribed) — ensures volunteers explicitly signal completion rather than just closing the editor.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 12. VERSIONS -->
+<h2 id="versions">12 &mdash; Version History and Revision Tracking</h2>
+
+<div class="feature">
+  <h3>Full Audit Trail for All Edits</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Likely Public — Versions tab confirmed</span>
+    <span class="badge badge-medium">Value: Medium for scholars; High for administrators</span>
+  </div>
+
+  <p>Every edit to a transcription creates a <strong>revision record</strong> — a full snapshot of the transcription content at that point in time. Subject article pages have a visible <strong>Versions tab</strong> that shows the history of edits to the subject description, including when <code>[[subject links]]</code> were added or changed.</p>
+
+  <p>This follows the wiki model directly: all edits are non-destructive, every change is attributable to a specific user, and any version can in principle be reverted. It is the primary safeguard against vandalism and accidental data loss in a crowdsourced system.</p>
+
+  <p>The GitHub repository for FromThePage shows over <strong>10,306 commits</strong> on the development branch — the platform itself has a similarly rigorous version history at the code level.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 13. DISCUSSION -->
+<h2 id="discussion">13 &mdash; Discussion and Commentary</h2>
+
+<div class="feature">
+  <h3>Embedded Google Groups + Facebook Community</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Partially Public</span>
+    <span class="badge badge-medium">Value: Medium — currently clunky</span>
+  </div>
+
+  <p>Discussion is attached to both manuscript pages and subject article pages via an <strong>embedded Google Groups forum</strong>. Collaborators can post questions about difficult handwriting, disputed transcription choices, or uncertain subject identifications within the context of the relevant page or subject.</p>
+
+  <p>A broader community forum operates as a <strong>Facebook group</strong> called "Radio Free Valis Satellite Station" — separate from the transcription interface, used for general project discussion and community building.</p>
+
+  <p class="note">Known weakness: the Google Groups embed creates a jarring UX break — discussion is not integrated with the transcription interface, cannot be attached to specific text spans, and is not searchable from within the platform. The migration of community activity to Facebook suggests the Google Groups approach is not well-adopted.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 14. EXPORT -->
+<h2 id="export">14 &mdash; Export Formats</h2>
+
+<div class="feature">
+  <h3>Multiple Scholarly and Programmatic Outputs</h3>
+  <div class="badges">
+    <span class="badge badge-noapi">Requires API Key</span>
+    <span class="badge badge-high">Value: High for downstream research</span>
+  </div>
+
+  <p>FromThePage provides transcription data in multiple derived formats, all generated from the same canonical wiki-markup source:</p>
+
+  <table>
+    <thead><tr><th>Format</th><th>What It Contains</th><th>Typical Use</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Verbatim Plaintext</strong></td>
+        <td>Plain text with line/paragraph/page break conventions. No markup.</td>
+        <td>Full-text search, further processing</td>
+      </tr>
+      <tr>
+        <td><strong>Emended Plaintext</strong></td>
+        <td>Canonical subject names substituted for verbatim forms (e.g. "2-3-74" replacing "2/74")</td>
+        <td>Programmatic analysis, concordances</td>
+      </tr>
+      <tr>
+        <td><strong>HTML</strong></td>
+        <td>Rendered text with hyperlinked subject mentions</td>
+        <td>Web publication, human reading</td>
+      </tr>
+      <tr>
+        <td><strong>TEI-XML (P5)</strong></td>
+        <td>P5-compliant XML encoding unclear text, gaps, contributor metadata, and subject references as <code>&lt;rs&gt;</code> elements</td>
+        <td>Scholarly editions, archival deposit</td>
+      </tr>
+      <tr>
+        <td><strong>Subject CSV (index)</strong></td>
+        <td>One row per subject mention: page location, work, verbatim text, canonical name</td>
+        <td>Network analysis (Gephi), quantitative study</td>
+      </tr>
+      <tr>
+        <td><strong>Subject CSV (details)</strong></td>
+        <td>One row per subject: name, description, category, coordinates, URI, mention frequency</td>
+        <td>Knowledge base export, linked data</td>
+      </tr>
+      <tr>
+        <td><strong>IIIF Manifests</strong></td>
+        <td>IIIF Presentation API manifests for each work and collection, including page-level status flags and rendering links</td>
+        <td>Library interoperability, Universal Viewer, Mirador</td>
+      </tr>
+      <tr>
+        <td><strong>PDF / Word</strong></td>
+        <td>Formatted document for individual works</td>
+        <td>Human reading, printing</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>The DH conference abstract for the project lists planned future exports including TEI-flavoured encoding and CSV for network analysis — confirming these were intended research outputs from the start.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 15. API -->
+<h2 id="api">15 &mdash; API Access</h2>
+
+<div class="feature">
+  <h3>Key-Based Bulk Export API</h3>
+  <div class="badges">
+    <span class="badge badge-noapi">Requires API Key (even for public collections)</span>
+    <span class="badge badge-high">Value: High for programmatic use</span>
+  </div>
+
+  <p>FromThePage provides a <strong>REST API</strong> for bulk export of transcription data. An API key is required even for publicly accessible collections — registration is necessary to obtain one.</p>
+
+  <p>Available API export endpoints include approximately 15 types:</p>
+  <div class="url-example">plaintext_verbatim_page     html_page         tei_work
+plaintext_verbatim_work     html_work         subject_csv_collection
+plaintext_emended_page      tei_page          subject_details_csv_collection
+table_csv_collection        table_csv_work    ai_transcription (if enabled)</div>
+
+  <p>The API supports per-page download, per-work download, and full-collection bulk download as a zip archive. It also supports date-range filtering via the <code>iiif/contributions</code> endpoint, which returns IIIF collections of pages contributed within a specified time window.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 16. GIS -->
+<h2 id="gis">16 &mdash; GIS and Geographic Subject Linking</h2>
+
+<div class="feature">
+  <h3>Latitude / Longitude on Place Subjects</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Visible in Subject CSV Export</span>
+    <span class="badge badge-medium">Value: Low for Exegesis; Higher for other corpora</span>
+  </div>
+
+  <p>Categories can be <strong>GIS-enabled</strong>, allowing subjects within that category to carry latitude and longitude coordinates. For the <em>Places</em> category, this means subjects like "Fullerton, California" or "Santa Ana" can be pinned to a map and searched geographically.</p>
+
+  <p>For Dick's <em>Exegesis</em> specifically, geographic data is of limited scholarly utility — the manuscript is internally focused, and its "places" tend to be philosophical or cosmological rather than physical. GIS becomes far more valuable in corpora like travel writing, letters, or field notes.</p>
+
+  <p>The feature is activated per category via a toggle in the project settings: <em>"Enable GIS for Category."</em> Coordinates appear in the subject CSV export alongside name, description, and mention count.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 17. METRICS -->
+<h2 id="metrics">17 &mdash; Progress Metrics Dashboard</h2>
+
+<div class="feature">
+  <h3>Completion Tracking at Project and Workset Level</h3>
+  <div class="badges">
+    <span class="badge badge-partial">Likely Auth-Gated</span>
+    <span class="badge badge-medium">Value: Medium — project management tool</span>
+  </div>
+
+  <p>The statistics tab provides completion metrics at the project level. The same metrics are embedded in IIIF manifests at both the work level and the canvas (page) level, making them machine-readable:</p>
+
+  <div class="url-example">Work-level: pctComplete, pctTranscribed, pctOcrCorrected,
+             pctIndexed, pctMarkedBlank, pctNeedsReview
+
+Page-level: needsReview, unedited, markedBlank, hasTranscript,
+            hasSubjectTags, hasTranslation, translationNeedsReview</div>
+
+  <p>These metrics serve two audiences: <strong>volunteers</strong>, who need to know where to focus effort ("Folder 53 is only 40% transcribed"), and <strong>project administrators</strong>, who need to assess overall corpus coverage and allocate resources.</p>
+
+  <p class="note">The statistics page appeared to redirect to the landing page during auditing, suggesting it requires authentication or uses a different URL pattern than documented.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 18. ACCESS -->
+<h2 id="access">18 &mdash; Registration and Access Model</h2>
+
+<div class="feature">
+  <h3>Invitation-Based Collaboration</h3>
+  <div class="badges">
+    <span class="badge badge-auth">Requires Invitation</span>
+    <span class="badge badge-medium">Value: High for quality control; Low for openness</span>
+  </div>
+
+  <p>Zebrapedia does not allow open public contributions. Participating as a transcriber or annotator requires:</p>
+  <ol style="margin: 0.5rem 0 0.9rem 1.5rem; line-height: 2.1;">
+    <li>Register an account at fromthepage.com</li>
+    <li>Accept the project's terms of use (linked via a Google Doc)</li>
+    <li>Email the project team directly to be set up as a collaborator</li>
+  </ol>
+
+  <p>This invitation model reflects a deliberate quality-control decision: unrestricted public contribution would introduce noise and vandalism into a scholarly archive. The trade-off is a smaller, slower contributor pool.</p>
+
+  <p>User roles within the platform include: <strong>owner</strong>, <strong>admin</strong>, <strong>staff</strong>, <strong>collaborator</strong>, and <strong>volunteer</strong>. Different roles have different levels of access to transcription, review, subject management, and export functions.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ 19. STRENGTHS -->
+<h2 id="strengths">19 &mdash; Strengths and Weaknesses</h2>
+
+<h3>What Zebrapedia Does Well</h3>
+<ul style="margin: 0.5rem 0 1.5rem 1.5rem; line-height: 2.2;">
+  <li><strong>Subject backlink index</strong> — every entity links to every page that mentions it. The fundamental research affordance for a distributed manuscript.</li>
+  <li><strong>Three-level category hierarchy</strong> — enough depth for humanistic taxonomy without becoming unwieldy.</li>
+  <li><strong>Subject co-occurrence graph</strong> — visually communicates conceptual neighbourhoods without requiring the scholar to read everything.</li>
+  <li><strong>Cross-workset aggregation</strong> — "Read all 127 pages about 2-3-74" is precisely the reading mode a scholar of Dick's thought needs.</li>
+  <li><strong>Multiple export formats</strong> — TEI-XML, CSV, IIIF, plaintext: the same data served for multiple downstream uses.</li>
+  <li><strong>Wiki markup accessibility</strong> — the <code>[[double bracket]]</code> syntax is simple enough for non-technical scholars to use immediately.</li>
+  <li><strong>Page status workflow</strong> — clean state machine for quality control in a distributed team.</li>
+</ul>
+
+<h3>Where Zebrapedia Falls Short</h3>
+<ul style="margin: 0.5rem 0 1.5rem 1.5rem; line-height: 2.2;">
+  <li><strong>Manual markup at scale</strong> — 8,000 pages with thousands of recurring concepts; the <code>[[bracket]]</code> system creates enormous labour overhead that Autolink only partly mitigates.</li>
+  <li><strong>Thin subject articles</strong> — the knowledge-base content is incomplete; many subject descriptions are stubs or contain placeholder text.</li>
+  <li><strong>No chronological navigation</strong> — the Exegesis spans eight years; there is no date filter, timeline view, or way to see how Dick's thinking on a concept evolved over time.</li>
+  <li><strong>Static co-occurrence graph</strong> — the graph is an image, not an interactive component. No filtering, no export, no comparison mode.</li>
+  <li><strong>No semantic search</strong> — you can navigate to known subjects but there is no fuzzy or conceptual search across the corpus.</li>
+  <li><strong>External discussion platform</strong> — Google Groups creates a disjointed UX; comments are not attached to specific text spans or image regions.</li>
+  <li><strong>Inconsistent taxonomy</strong> — "Unknown / Can't read / Spelling" as subject categories reflects the friction of crowdsourced curation rather than a scholarly classification decision.</li>
+  <li><strong>Auth-gated browsing</strong> — deeper workset and statistics pages appear to require login, reducing public discoverability.</li>
+</ul>
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  Audit conducted 2026-03-08 via public access to fromthepage.com/zebrapedia, the FromThePage documentation at content.fromthepage.com, the FromThePage IIIF wiki, the project GitHub repository (benwbrum/fromthepage), and secondary sources including the DH 2015 conference abstract and Dickian Gnosticism blog.
+  <br><br>
+  All factual claims are grounded in observed page content or confirmed platform documentation. Uncertainty is marked explicitly throughout. This document is part of the pkdlm2 Exegesis workbench research series.
+</footer>
+
+</body>
+</html>
