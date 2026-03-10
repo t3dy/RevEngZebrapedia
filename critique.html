@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Why Swarm Scholarship Stalled — A Critique of Zebrapedia</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #1a1a1a;
+    background: #faf8f4;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 2rem 6rem;
+  }
+
+  /* ── Shared nav bar ── */
+  .site-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 0;
+    font-family: "Courier New", monospace;
+    font-size: 0.82rem;
+  }
+  .site-nav a {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+    color: #555;
+    border-right: 1px solid #ccc;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+  }
+  .site-nav a:hover { background: #f0edf8; color: #1a1a1a; }
+  .site-nav a.active {
+    background: #1a1a1a;
+    color: #faf8f4;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    padding: 2.5rem 0 1.75rem;
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 2.5rem;
+  }
+  .site-header h1 {
+    font-size: 2.1rem;
+    font-weight: normal;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    margin-bottom: 0.5rem;
+  }
+  .site-header .subtitle {
+    font-size: 1rem;
+    color: #555;
+    font-style: italic;
+  }
+  .site-header .meta {
+    font-size: 0.8rem;
+    color: #888;
+    font-family: "Courier New", monospace;
+    margin-top: 0.6rem;
+  }
+
+  /* ── TOC ── */
+  nav.toc {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 1.1rem 1.5rem;
+    margin-bottom: 3rem;
+    font-size: 0.9rem;
+  }
+  nav.toc .toc-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #888;
+    margin-bottom: 0.6rem;
+  }
+  nav.toc ol { padding-left: 1.4rem; }
+  nav.toc li { margin-bottom: 0.2rem; }
+  nav.toc a { color: #5a3e8a; border-bottom: none; }
+  nav.toc a:hover { border-bottom: 1px solid #5a3e8a; }
+
+  /* ── Section headings ── */
+  h2 {
+    font-size: 1.2rem;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: #555;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 0.4rem;
+    margin: 3.5rem 0 1.4rem;
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #111;
+    margin: 2.2rem 0 0.6rem;
+  }
+
+  /* ── Body text ── */
+  p { margin-bottom: 1rem; }
+  a { color: #5a3e8a; border-bottom: 1px solid #c5b3e0; text-decoration: none; }
+  a:hover { border-bottom-color: #5a3e8a; }
+  code {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 0.88em;
+    background: #ede9f8;
+    padding: 0.1em 0.35em;
+    border-radius: 3px;
+    color: #3a2860;
+  }
+  strong { color: #111; }
+  em { color: #444; }
+
+  /* ── Lede ── */
+  .lede {
+    font-size: 1.18rem;
+    line-height: 1.7;
+    color: #222;
+    border-left: 4px solid #5a3e8a;
+    padding-left: 1.2rem;
+    margin-bottom: 2rem;
+  }
+
+  /* ── Stat callout ── */
+  .stat-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+  }
+  .stat {
+    flex: 1;
+    min-width: 160px;
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 1rem 1.2rem;
+    text-align: center;
+  }
+  .stat .num {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #5a3e8a;
+    font-family: "Courier New", monospace;
+    display: block;
+    line-height: 1.1;
+  }
+  .stat .label {
+    font-size: 0.82rem;
+    color: #666;
+    display: block;
+    margin-top: 0.3rem;
+  }
+
+  /* ── Strength / weakness paired blocks ── */
+  .strength-block {
+    background: #f0f8f0;
+    border-left: 4px solid #4a8a5a;
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0;
+  }
+  .strength-block .block-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #2a5a3a;
+    margin-bottom: 0.4rem;
+  }
+
+  .problem-block {
+    background: #fff8f0;
+    border-left: 4px solid #c07020;
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0;
+  }
+  .problem-block .block-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #7a4010;
+    margin-bottom: 0.4rem;
+  }
+
+  .solution-block {
+    background: #f0f0ff;
+    border-left: 4px solid #4040c0;
+    padding: 1rem 1.3rem;
+    margin: 1.2rem 0;
+  }
+  .solution-block .block-label {
+    font-family: "Courier New", monospace;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #202080;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── Comparison table ── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    margin: 1.2rem 0;
+  }
+  th {
+    text-align: left;
+    font-family: "Courier New", monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.5rem 0.75rem;
+    background: #f0edf8;
+    border: 1px solid #d8d2ea;
+    color: #3a2860;
+  }
+  td {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e4e0ec;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #faf9fc; }
+
+  /* ── Pullquote ── */
+  blockquote {
+    border-left: 3px solid #5a3e8a;
+    margin: 1.5rem 0;
+    padding: 0.5rem 1.3rem;
+    font-style: italic;
+    color: #444;
+    font-size: 1.05rem;
+  }
+  blockquote cite {
+    display: block;
+    font-size: 0.82rem;
+    color: #888;
+    font-style: normal;
+    margin-top: 0.4rem;
+    font-family: "Courier New", monospace;
+  }
+
+  /* ── Note ── */
+  .note {
+    font-size: 0.88rem;
+    color: #666;
+    font-style: italic;
+    border-left: 2px solid #ccc;
+    padding-left: 0.8rem;
+    margin: 0.8rem 0;
+  }
+
+  /* ── CTA box ── */
+  .cta-box {
+    background: #1a1a1a;
+    color: #faf8f4;
+    padding: 2rem 2.2rem;
+    margin: 3rem 0 2rem;
+  }
+  .cta-box h3 { color: #faf8f4; margin-top: 0; margin-bottom: 0.8rem; }
+  .cta-box p { color: #ccc; margin-bottom: 0.7rem; }
+  .cta-box p:last-child { margin-bottom: 0; }
+  .cta-box a { color: #c5b3e0; border-bottom-color: #5a3e8a; }
+  .cta-box a:hover { color: #fff; }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #ccc;
+    font-size: 0.8rem;
+    color: #888;
+    font-family: "Courier New", monospace;
+  }
+
+  /* ── Divider ── */
+  .section-rule {
+    border: none;
+    border-top: 1px solid #e0ddd6;
+    margin: 2.5rem 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════════════════════ NAV -->
+<nav class="site-nav">
+  <a href="index.html">Feature Guide</a>
+  <a href="critique.html" class="active">Critique</a>
+  <a href="RESEARCH/zebrapedia_site_audit.md">Site Audit</a>
+  <a href="RESEARCH/zebrapedia_comparative_memo.md">Build Memo</a>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ HEADER -->
+<header class="site-header">
+  <h1>Why Swarm Scholarship Stalled</h1>
+  <p class="subtitle">A sympathetic critique of Zebrapedia and what comes next for Philip K. Dick's <em>Exegesis</em></p>
+  <p class="meta">Analysis based on public site audit · 2026-03-08 · fromthepage.com/zebrapedia</p>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════ LEDE -->
+<p class="lede">Zebrapedia had the right idea. After a decade of work, it also has something more uncomfortable: proof that the right idea, executed with the wrong method, may leave one of the twentieth century's most important philosophical manuscripts permanently unfinished.</p>
+
+<nav class="toc">
+  <div class="toc-label">Contents</div>
+  <ol>
+    <li><a href="#scale">The Scale of the Problem</a></li>
+    <li><a href="#right">What Zebrapedia Got Right</a></li>
+    <li><a href="#case-study">The Central Case: 2-3-74</a></li>
+    <li><a href="#problem-markup">Problem 1 — The Manual Markup Bottleneck</a></li>
+    <li><a href="#problem-time">Problem 2 — The Missing Dimension of Time</a></li>
+    <li><a href="#problem-stubs">Problem 3 — A Subject Index With Nothing to Say</a></li>
+    <li><a href="#problem-graph">Problem 4 — A Graph That Cannot Be Questioned</a></li>
+    <li><a href="#problem-search">Problem 5 — You Can Only Find What You Already Know</a></li>
+    <li><a href="#problem-discussion">Problem 6 — The Conversation Happens Elsewhere</a></li>
+    <li><a href="#social">The Social Failure: Why the Swarm Didn't Arrive</a></li>
+    <li><a href="#complexity">In Defence of the Difficulty</a></li>
+    <li><a href="#done">What Done Looks Like</a></li>
+    <li><a href="#comparison">What Other Projects Show Is Possible</a></li>
+    <li><a href="#cta">What You Can Do</a></li>
+  </ol>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════════ SCALE -->
+<h2 id="scale">The Scale of the Problem</h2>
+
+<div class="stat-row">
+  <div class="stat"><span class="num">8,000+</span><span class="label">handwritten pages</span></div>
+  <div class="stat"><span class="num">~10</span><span class="label">years of the project</span></div>
+  <div class="stat"><span class="num">127</span><span class="label">mentions of 2-3-74 — the central subject — spread across 26+ folders</span></div>
+  <div class="stat"><span class="num">28+</span><span class="label">archive folders, each its own workset</span></div>
+</div>
+
+<p>Philip K. Dick's <em>Exegesis</em> is the largest body of unpublished work by any major twentieth-century author. From 1974 until his death in 1982, Dick filled notebooks, loose-leaf pages, and typewritten sheets with an eight-year attempt to understand a visionary experience he called "2-3-74" — February and March 1974, when he believed he received direct transmissions from an intelligent cosmic entity he called VALIS. The result is a text simultaneously theological, autobiographical, philosophical, and fictional: a mind working at full throttle in the margins of its own sanity.</p>
+
+<p>A print edition published in 2011 covers roughly a tenth of the full manuscript. Zebrapedia was founded to make the rest accessible — to transcribe every page, index every recurring concept, and build the kind of annotated scholarly apparatus that a text of this density demands. That mission remains the correct one. What went wrong is worth understanding, both for the sake of this project and for every similar effort that follows it.</p>
+
+<!-- ══════════════════════════════════════════════════════════ RIGHT -->
+<h2 id="right">What Zebrapedia Got Right</h2>
+
+<p>Before the critique, the credit. Zebrapedia made several architectural decisions that are genuinely excellent — decisions that any successor project should adopt wholesale.</p>
+
+<div class="strength-block">
+  <div class="block-label">Strength</div>
+  <p><strong>The subject backlink index.</strong> Every entity indexed in the project — a concept, a character, a date, a publication — links back to every manuscript page that mentions it. This is not a small thing. It inverts the reading problem entirely. Instead of confronting 8,000 pages sequentially (impossible), a scholar can ask: "Show me everything Dick wrote about 2-3-74" and receive 127 direct links across 26 folders. This is the right way to navigate a distributed archive.</p>
+</div>
+
+<div class="strength-block">
+  <div class="block-label">Strength</div>
+  <p><strong>The three-level category taxonomy.</strong> Zebrapedia groups its subjects into 14 top-level categories — Characters, Notable Dates, Philosophical Concepts, Publication, Places, People, and so on — with up to three levels of nesting. Horselover Fat lives under Characters &gt; VALIS &gt; Fat. This is exactly the right depth for humanistic taxonomy: enough structure to orient a newcomer, not so deep as to become a bureaucratic maze.</p>
+</div>
+
+<div class="strength-block">
+  <div class="block-label">Strength</div>
+  <p><strong>The co-occurrence subject graph.</strong> Every subject page displays a network diagram showing which other subjects appear on the same manuscript pages. The closer a node to the centre, the more often the two subjects are mentioned together. This visualisation answers a question a flat list cannot: what does Dick think about at the same time as X? What concepts cluster around 2-3-74? The graph makes implicit structure visible.</p>
+</div>
+
+<div class="strength-block">
+  <div class="block-label">Strength</div>
+  <p><strong>The double-bracket markup system.</strong> The <code>[[Canonical|Verbatim]]</code> syntax, borrowed from wiki software, is the simplest possible annotation tool for non-technical scholars. A volunteer does not need to understand XML or TEI to link "2-74" to the canonical entry for "2-3-74." The syntax is learnable in two minutes.</p>
+</div>
+
+<div class="strength-block">
+  <div class="block-label">Strength</div>
+  <p><strong>Multiple export formats.</strong> From the same underlying data, Zebrapedia can produce plain text, TEI-XML, HTML, IIIF manifests, and CSV exports of all subject mentions. This is the right model: one source of truth, many derived outputs, each suited to a different downstream use — close reading, archival deposit, network analysis, library interoperability.</p>
+</div>
+
+<p>These decisions constitute a genuinely thoughtful information architecture. Zebrapedia understood the shape of the problem. What it underestimated was the labour required to fill that architecture with content.</p>
+
+<!-- ══════════════════════════════════════════════════════════ CASE STUDY -->
+<h2 id="case-study">The Central Case: 2-3-74</h2>
+
+<p>"2-3-74" is the most frequently mentioned subject in Zebrapedia's index: 127 pages across at least 26 of the archive's folders. It is the name Dick gave to the visionary experience of February–March 1974, the event around which the entire <em>Exegesis</em> spirals. Every problem with Zebrapedia can be illustrated through what happens — and fails to happen — when you navigate to this subject.</p>
+
+<p>The subject page correctly shows a count of 127 mentions and organises them by folder. There is a graph of related subjects. There is a field for a scholarly description of what "2-3-74" means. And yet: the description field is either empty or filled with placeholder text. The co-occurrence graph is a static image with no filters. There is no way to ask whether Dick's language about 2-3-74 changes between 1974 and 1980. There is no semantic search that would let you find pages where he is clearly describing the same experience without using that exact term. And the 127 mentions represent only the pages that a volunteer happened to transcribe and then chose to tag — an unknown fraction of the total.</p>
+
+<p>The subject that defines the whole project is, after a decade, still a stub.</p>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 1 -->
+<h2 id="problem-markup">Problem 1 — The Manual Markup Bottleneck</h2>
+
+<p>The <em>Exegesis</em> contains thousands of recurring concepts, names, dates, and references. Dick mentions 2-3-74 on at least 127 pages. He mentions VALIS, Horselover Fat, Thomas the Apostle, the Gnostic pleroma, the Black Iron Prison, the Palm Tree Garden, and hundreds of other entities throughout the manuscript. Every single one of those mentions needed to be tagged by a human volunteer, one <code>[[bracket]]</code> at a time.</p>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>Manual markup does not scale to 8,000 pages. Even with Zebrapedia's Autolink feature — which mines previous transcriptions to suggest markup patterns on new pages — the system relies on string matching, not understanding. It misses variant phrasings, conceptual references without the expected words, and anything that hasn't been tagged before. The platform's own documentation acknowledges that Autolink suggestions "are not perfect" and require manual review before saving. After a decade, the index remains partial.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>A large language model can read a transcribed page and identify named entities — people, concepts, dates, places, publications — with a level of contextual understanding no pattern-matcher achieves. An LLM NER (named entity recognition) pipeline run against the fully transcribed corpus could produce a comprehensive first-pass index in hours rather than years. Matches above a confidence threshold are auto-linked; uncertain matches are queued for human review. The human scholar's job shifts from <em>creating</em> the index to <em>curating</em> it — a far better use of scholarly time.</p>
+  <p>This is not speculative. Projects like <a href="https://www.transkribus.eu/" target="_blank">Transkribus</a> already use AI to handle handwritten text recognition at scale. The tools exist. What Zebrapedia needed was not more volunteers with brackets — it needed a pipeline.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 2 -->
+<h2 id="problem-time">Problem 2 — The Missing Dimension of Time</h2>
+
+<p>Dick wrote the <em>Exegesis</em> over eight years. He returned to the same questions repeatedly: What was 2-3-74? Was it God? VALIS? A hallucination? Psychosis? His answers changed, reversed, and contradicted each other across that span. The temporal evolution of his thinking is one of the most important scholarly questions about the text.</p>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>Zebrapedia has no chronological navigation. There is no date filter, no timeline view, no way to see the 127 mentions of 2-3-74 sorted by when they were written. Folders do not map cleanly to years. Pages within folders are not reliably dated. The archive is navigable by subject and by physical folder, but not by time — the very dimension most relevant to a text that documents a mind changing over eight years.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>Dick's pages frequently contain date headers — "Feb 1974," "2-74," "March, 1975," "1/76." A pattern-matching pass over OCR'd text can extract these with reasonable accuracy, populating a <code>date_tag</code> field for each page. This is deterministic preprocessing requiring no AI at all — just regular expressions and a cleanup pass. The result: a chronological slider across the whole corpus. A scholar could ask "Show me every mention of 2-3-74 between 1975 and 1977" and watch Dick's theory of his own experience evolve in real time.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 3 -->
+<h2 id="problem-stubs">Problem 3 — A Subject Index With Nothing to Say</h2>
+
+<p>The most striking discovery from auditing Zebrapedia's live subject pages is this: the description field for "The Exegesis" — the project's own namesake and central subject — contained advertising joke copy for a fictitious metallic foil product called "TransFoilent." This is not a minor gap. It is a symptom of a systemic failure.</p>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>Zebrapedia's subject index is structurally sound but almost entirely empty of content. The taxonomy tells you that "2-3-74" is a Notable Date and that "Horselover Fat" is a Character in VALIS. It does not tell you what these things mean, why they matter, how Dick's use of the term evolved, or what scholars have said about them. After ten years of volunteer labour, the knowledge base remains a list of names with no knowledge attached.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>For every subject with more than three corpus mentions, an LLM can synthesise a draft description from the top passages that mention it. "Here are the five most informative passages from the Exegesis about 2-3-74. Write a 200-word scholarly summary of how Dick uses this concept, noting its significance and relationship to adjacent ideas." The result is a seeded draft — imperfect, AI-generated, clearly labelled as such — that a human scholar can edit, correct, and curate. A thousand stub articles become a thousand starting points rather than a thousand blank pages.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 4 -->
+<h2 id="problem-graph">Problem 4 — A Graph That Cannot Be Questioned</h2>
+
+<p>The subject co-occurrence graph is one of Zebrapedia's best ideas and one of its most frustrating implementations.</p>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>The graph is a static image. You cannot filter it by date, folder, or category. You cannot ask "which concepts co-occur with 2-3-74 specifically in the 1974–1975 entries, versus the 1979–1980 entries?" You cannot compare the conceptual neighbourhoods of two subjects side by side. You cannot export the graph data to analyse in Gephi or any other network tool. You can look at it and click on a node to go to that subject page. That is the full extent of the interaction.</p>
+  <p>A graph that cannot be questioned is closer to decoration than to a research tool.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>The co-occurrence data itself — how many pages mention subject A and subject B together — is straightforward to compute from the entity mentions table and store in a graph edge table. Rendering it as an interactive force-directed graph with D3.js takes perhaps two days of frontend work. Add a date range slider, a category filter, a minimum co-occurrence threshold, and a comparison mode for two subjects, and you have a genuine research instrument. Add GraphML export and it becomes a data source for external network analysis. None of this is technically difficult. It is simply a choice that was not made.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 5 -->
+<h2 id="problem-search">Problem 5 — You Can Only Find What You Already Know</h2>
+
+<p>Zebrapedia's subject index is a powerful tool for the scholar who already knows the name of what they are looking for. It is nearly useless for discovery.</p>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>There is no full-text search across the transcribed corpus. There is no semantic or fuzzy search — no way to find pages thematically similar to a query without using exact terminology. A reader unfamiliar with Dick's private vocabulary cannot type "light that reveals reality" and find the passages where Dick describes his anamnetic experience in those terms. They must first know that Dick called it "2-3-74," then navigate to that subject page, then browse the 127 linked pages hoping to find the right one. Zebrapedia rewards prior expertise and punishes genuine curiosity.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>Full-text search over the transcription corpus is a solved problem: SQLite's FTS5 extension provides fast, ranked full-text search over millions of words at no cost. Semantic search — finding passages conceptually similar to a query without relying on exact words — requires embedding the transcription chunks into vector space and retrieving by cosine similarity. This is the technology behind modern AI search systems, and it can run entirely locally using open embedding models. Together, they give the scholar two modes: "find the exact phrase" and "find passages that feel like this."</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ PROBLEM 6 -->
+<h2 id="problem-discussion">Problem 6 — The Conversation Happens Elsewhere</h2>
+
+<div class="problem-block">
+  <div class="block-label">The problem</div>
+  <p>Discussion on Zebrapedia is conducted through an embedded Google Groups forum attached to each subject page and manuscript page. The project's broader community discussion migrated to a Facebook group called "Radio Free Valis Satellite Station." Neither solution integrates with the actual work of annotation. A comment in Google Groups cannot be attached to a specific sentence in a transcription, or linked to the passage in question, or threaded against a particular annotation. The conversation and the text exist in separate siloed systems that do not know about each other.</p>
+  <p>The migration to Facebook is the telling signal. When a community moves off the platform its project runs on, the platform has failed them.</p>
+</div>
+
+<div class="solution-block">
+  <div class="block-label">What could be done instead</div>
+  <p>Discussion should be threaded, native, and passage-anchored. A scholar should be able to select a span of text in a transcription and attach a comment directly to it — the way a reader marks up a physical book, or the way modern annotation tools like Hypothesis work. Comments should be searchable, versioned, and linked to the subject mentions and annotations they discuss. This is not a difficult feature to build. It simply requires treating discussion as a first-class data type rather than an afterthought bolted onto a third-party forum.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ SOCIAL -->
+<h2 id="social">The Social Failure: Why the Swarm Didn't Arrive</h2>
+
+<p>The technical problems above are real, but they are only half the story. The other half is organisational.</p>
+
+<p>"Swarm Scholarship" — Zebrapedia's term for its distributed volunteer model — assumes a swarm. The model works when hundreds or thousands of contributors each do a small amount of work. Wikipedia has over 40 million registered editors. Wikisource, which uses a similar model for transcribing public domain texts, has indexed and transcribed hundreds of millions of words with thousands of active contributors.</p>
+
+<p>Zebrapedia had a different experience. Contributing required registering a FromThePage account, agreeing to a terms document hosted on Google Docs, and then <em>emailing the project team directly</em> to be set up as a collaborator. This invitation-only model, designed to maintain quality control, created a friction barrier that filtered out everyone except the most committed — and the most committed are always few.</p>
+
+<blockquote>
+  "To get started, register an account at zebrapedia.psu.edu, agreeing to the project's terms, then send an email to the project team to be set up as a collaborator."
+  <cite>— Zebrapedia project description</cite>
+</blockquote>
+
+<p>The choice to require email invitation was understandable. Open contribution to an 8,000-page handwritten archive creates real quality control problems — anyone could add incorrect transcriptions or spurious subject tags. But the solution to that problem is not to restrict the pool of contributors. It is to build a review workflow that makes bad contributions correctible. Wikipedia's model — anyone can edit, vandalism is quickly reverted, quality emerges from volume — only works because reversion is cheap and review is distributed. Zebrapedia made contribution expensive and never made review cheap enough to compensate.</p>
+
+<p>The Facebook group's existence is the clearest symptom. When a community relocates its conversation to a platform the project does not control and cannot index, it is not supplementing the project — it is working around it. The community that cares most about the <em>Exegesis</em> found Zebrapedia insufficient and built a parallel social infrastructure to compensate. That parallel infrastructure generates no transcriptions and no subject tags. The energy is real. The system fails to capture it.</p>
+
+<!-- ══════════════════════════════════════════════════════════ COMPLEXITY -->
+<h2 id="complexity">In Defence of the Difficulty</h2>
+
+<p>One objection to all of the above deserves a direct answer: is the <em>Exegesis</em> simply too difficult to index? Dick's terminology is idiosyncratic, unstable, and self-referential. He uses "2-3-74" interchangeably with "2-74," "3/74," "February-March 1974," and simply "the experience." He calls the same figure Thomas, the Apostle Thomas, the time-traveller, the Paraclete, and the Holy Spirit at different moments. His categories dissolve and reform across eight years. A conventional controlled vocabulary — the kind used to index, say, a collection of letters — struggles to contain a mind this associative.</p>
+
+<p>This is a genuine observation, not an excuse. The <em>Exegesis</em> is harder to index than most manuscripts. But that difficulty is precisely why the manual-markup approach was always the wrong tool for this job. A human transcriber, confronted with Dick's shifting terminology, faces an intractable normalisation problem: which of the twenty ways Dick writes about his February 1974 experience should be tagged, and how? The result is inconsistent coverage: some phrasings tagged, others not, no systematic way to know which.</p>
+
+<p>A large language model trained on the conventions of philosophical and theological discourse handles this instability better. It can recognise that "the Light" and "the pink beam" and "the Vast Active Living Intelligence System" are Dick's names for related — possibly identical — phenomena, without requiring any of them to have been pre-tagged. The complexity of the source text is an argument for AI assistance, not against the indexing project as a whole.</p>
+
+<!-- ══════════════════════════════════════════════════════════ DONE -->
+<h2 id="done">What Done Looks Like</h2>
+
+<p>A decade of partial progress raises an honest question: is completing this project actually achievable? Is "fully transcribed and indexed Exegesis" a realistic goal or a scholarly aspiration that will always remain just out of reach?</p>
+
+<p>The answer depends on the method. Under the manual-markup model, with the current pool of invite-only contributors, the honest answer is probably no — not at any timescale that matters for living scholars. The project as structured does not have a path to completion.</p>
+
+<p>Under an AI-assisted model, the answer is different. The bottleneck is transcription (converting handwritten images to text) and entity extraction (identifying and linking named concepts). Both are now automatable:</p>
+
+<ul style="margin: 0.8rem 0 0.8rem 1.5rem; line-height: 2.2;">
+  <li><strong>Transcription:</strong> Handwritten text recognition has advanced dramatically. Transkribus achieves high accuracy on nineteenth-century handwriting with appropriate training data. Dick's mid-twentieth-century handwriting, once trained on a sample, is tractable.</li>
+  <li><strong>Entity extraction:</strong> An LLM run against the transcribed corpus produces a first-pass entity index overnight. Human review confirms, corrects, and extends.</li>
+  <li><strong>Subject descriptions:</strong> LLM synthesis of the top-N passages per subject seeds every article with a scholarly draft within hours.</li>
+</ul>
+
+<p>"Done" is not a pipe dream. It is a pipeline. The 8,000 pages are a fixed quantity. The compute required to process them is available and affordable. What is needed is not more volunteers willing to type brackets. What is needed is the decision to build the pipeline.</p>
+
+<!-- ══════════════════════════════════════════════════════════ COMPARISON -->
+<h2 id="comparison">What Other Projects Show Is Possible</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th>Corpus</th>
+      <th>Method</th>
+      <th>Lesson for Zebrapedia</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong><a href="https://www.transkribus.eu/" target="_blank">Transkribus</a></strong></td>
+      <td>Millions of handwritten historical pages across hundreds of projects</td>
+      <td>AI handwritten text recognition (HTR) trained on project-specific samples</td>
+      <td>Automated transcription of handwritten text is production-ready. Dick's handwriting is easier than medieval Latin scripts that Transkribus handles routinely.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://wikisource.org/" target="_blank">Wikisource</a></strong></td>
+      <td>Hundreds of millions of words of public-domain text; thousands of complete works</td>
+      <td>Open contribution (no invite required), layered review, quality emerges from volume</td>
+      <td>The crowdsourcing model can work — but only at Wikipedia scale. Zebrapedia's restricted-access model prevented the volume of contribution that makes distributed quality control viable.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://www.perseus.tufts.edu/" target="_blank">Perseus Digital Library</a></strong></td>
+      <td>Greek and Latin classical texts, fully annotated</td>
+      <td>Structured systematic annotation with a controlled vocabulary; word-level morphological tagging</td>
+      <td>Systematic annotation at corpus scale is achievable when the annotation schema is clear and the tooling supports it. Perseus shows what a complete, navigable ancient corpus looks like.</td>
+    </tr>
+    <tr>
+      <td><strong><a href="https://hypothes.is/" target="_blank">Hypothesis</a></strong></td>
+      <td>Any web document — used across millions of scholarly pages</td>
+      <td>Passage-anchored annotation, open and collaborative, integrated directly into the reading interface</td>
+      <td>Discussion and annotation belong in the same interface as the text. The Google Groups model Zebrapedia uses is a decade behind current annotation practice.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>None of these projects proves that a complete, indexed Exegesis is trivial. They prove that each of the individual components — transcription, annotation, discussion, indexing — has been solved at scale by projects with comparable constraints. Zebrapedia's failure is not a failure of ambition. It is a failure to adopt the methods that the field had already developed.</p>
+
+<!-- ══════════════════════════════════════════════════════════ CTA -->
+<div class="cta-box" id="cta">
+  <h3>What You Can Do</h3>
+  <p>Zebrapedia, for all its problems, is the only public initiative transcribing the complete <em>Exegesis</em>. The subject index it has built — imperfect, partial, stub-filled — is still the most comprehensive public map of Dick's terminology that exists. That matters. The architecture is sound. The content can be filled in.</p>
+  <p>If you are a PKD scholar, a digital humanities researcher, a programmer, or simply a reader who cares about this text:</p>
+  <ul style="margin: 0.5rem 0 0.5rem 1.5rem; line-height: 2.1; color: #ccc;">
+    <li><strong style="color:#faf8f4;">Transcribe.</strong> Request access at <a href="https://fromthepage.com/zebrapedia" target="_blank">fromthepage.com/zebrapedia</a> and work through a folder. Every transcribed page is searchable. Every page you do is one fewer for the next person.</li>
+    <li><strong style="color:#faf8f4;">Write subject descriptions.</strong> The description field on every subject page is a blank waiting to be filled. Pick a subject you know — 2-3-74, the Black Iron Prison, Thomas, the Exegesis itself — and write a paragraph explaining what it means in Dick's thought.</li>
+    <li><strong style="color:#faf8f4;">Build the pipeline.</strong> If you are technically inclined, the <a href="RESEARCH/zebrapedia_comparative_memo.md">build specification</a> derived from this audit describes a local-first, AI-assisted alternative in detail: schema, views, pipeline, priorities. The architecture is specified. It needs someone to write the code.</li>
+    <li><strong style="color:#faf8f4;">Push for automation.</strong> If you are involved with the project, advocate for an LLM-assisted tagging pipeline. The <code>[[double bracket]]</code> model served its purpose; a decade of evidence shows it is not enough. The tools to replace it exist today.</li>
+  </ul>
+  <p>Philip K. Dick spent eight years trying to understand what happened to him in February 1974. His notes on that effort fill 8,000 pages. They deserve better than a decade of partial transcription and a subject index full of blank descriptions. The argument of this page is not that Zebrapedia failed — it is that it has not yet succeeded, and that the path to success is now clear.</p>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════ FOOTER -->
+<footer>
+  All factual claims are grounded in public site observation, confirmed platform documentation, or explicitly flagged as inferred. Mention counts (127 for 2-3-74, 17 for The Exegesis, 3 for Horselover Fat) were read directly from live Zebrapedia subject article pages during the 2026-03-08 audit. The full site audit, entity model, SQLite schema, and build specification are in the <a href="RESEARCH/" style="color:#aaa; border-bottom-color:#555;">RESEARCH/</a> directory of this repository.
+  <br><br>
+  <a href="index.html" style="color:#aaa; border-bottom-color:#555;">← Feature Guide</a>
+  &nbsp;|&nbsp;
+  <a href="https://github.com/t3dy/RevEngZebrapedia" target="_blank" style="color:#aaa; border-bottom-color:#555;">GitHub Repository</a>
+  &nbsp;|&nbsp;
+  Generated with <a href="https://claude.ai/code" target="_blank" style="color:#aaa; border-bottom-color:#555;">Claude Code</a> · 2026-03-08
+</footer>
+
+</body>
+</html>

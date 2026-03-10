@@ -16,7 +16,7 @@
     background: #faf8f4;
     max-width: 860px;
     margin: 0 auto;
-    padding: 3rem 2rem 6rem;
+    padding: 0 2rem 6rem;
   }
 
   /* ── Typography ── */
@@ -55,6 +55,32 @@
   }
   em { color: #444; }
   strong { color: #111; }
+
+  /* ── Shared nav bar ── */
+  .site-nav {
+    display: flex;
+    gap: 0;
+    border-bottom: 2px solid #1a1a1a;
+    margin-bottom: 0;
+    font-family: "Courier New", monospace;
+    font-size: 0.82rem;
+  }
+  .site-nav a {
+    display: block;
+    padding: 0.7rem 1.1rem;
+    text-decoration: none;
+    border-bottom: none;
+    color: #555;
+    border-right: 1px solid #ccc;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    transition: background 0.15s;
+  }
+  .site-nav a:hover { background: #f0edf8; color: #1a1a1a; border-bottom: none; }
+  .site-nav a.active {
+    background: #1a1a1a;
+    color: #faf8f4;
+  }
 
   /* ── Header block ── */
   .site-header {
@@ -226,8 +252,16 @@
 </head>
 <body>
 
+<!-- ══════════════════════════════════════════════════════════ NAV -->
+<nav class="site-nav">
+  <a href="index.html" class="active">Feature Guide</a>
+  <a href="critique.html">Critique</a>
+  <a href="RESEARCH/zebrapedia_site_audit.md">Site Audit</a>
+  <a href="RESEARCH/zebrapedia_comparative_memo.md">Build Memo</a>
+</nav>
+
 <!-- ══════════════════════════════════════════════════════════ HEADER -->
-<header class="site-header">
+<header class="site-header" style="padding-top: 2.5rem;">
   <h1>Zebrapedia: Feature Guide</h1>
   <p class="subtitle">A structured analysis of Distributed Scholarship and Philip K. Dick's <em>Exegesis</em></p>
   <p class="meta">Source: fromthepage.com/zebrapedia &nbsp;|&nbsp; Audit: 2026-03-08 &nbsp;|&nbsp; Platform: FromThePage (Ruby on Rails, AGPL)</p>
